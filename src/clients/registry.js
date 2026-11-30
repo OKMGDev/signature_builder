@@ -153,6 +153,14 @@ export const CLIENTS = [
     version: 'v1',
     versionRoute: '/hivo/v1',
     logo: 'logo.png'
+  },
+  {
+    slug: 'selfcybr',
+    name: 'SelfCybr',
+    route: '/selfcybr',
+    version: 'v1',
+    versionRoute: '/selfcybr/v1',
+    logo: 'logo.png'
   }
 ].map((client) => ({
   ...client,

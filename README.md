@@ -54,6 +54,7 @@ Browser
 | Churchlands Plumbing and Gas | `/churchlands` |
 | Gilkison Group | `/gilkison` |
 | HiVo | `/hivo` |
+| SelfCybr | `/selfcybr` |
 
 Versioned routes (e.g. `/pureleasing/v1`) pin a frozen layout. The homepage at `/` lists all clients and is password-protected.
 
