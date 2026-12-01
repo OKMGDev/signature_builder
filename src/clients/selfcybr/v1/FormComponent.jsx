@@ -11,7 +11,8 @@ export default class FormComponent extends React.Component {
     name: '',
     job: '',
     email: '',
-    phone: '',
+    mobile: '',
+    linkedIn: '',
     bookingLink: '',
     flexibleHours: COMPANY.flexibleHours,
     tooltip: '',
@@ -20,7 +21,7 @@ export default class FormComponent extends React.Component {
 
   updateField = (field) => (event) => {
     let value = event.target.value;
-    if (field === 'phone') value = formatMobile(value);
+    if (field === 'mobile') value = formatMobile(value);
     this.setState({ [field]: value });
   };
 
@@ -43,7 +44,8 @@ export default class FormComponent extends React.Component {
       name,
       job,
       email,
-      phone,
+      mobile,
+      linkedIn,
       bookingLink,
       flexibleHours,
       tooltip,
@@ -60,8 +62,8 @@ export default class FormComponent extends React.Component {
         <div className="welcome-text">
           <p>Welcome to your custom signature generator, designed and hosted by OKMG.</p>
           <p>
-            Enter your name, phone number, and booking link. You can also edit the flexible-hours
-            note — company details are added automatically.
+            Enter your name, mobile, LinkedIn, and booking link. You can also edit the
+            flexible-hours note — company details are added automatically.
           </p>
           <p>For any support enquiries, please contact web@okmg.com — thank you!</p>
         </div>
@@ -73,10 +75,17 @@ export default class FormComponent extends React.Component {
             {this.renderField('Email', 'email', 'shaun@selfcybr.com', 'email', {
               autoComplete: 'email'
             })}
-            {this.renderField('Phone', 'phone', '0410 418 555', 'text', {
+            {this.renderField('Mobile (optional)', 'mobile', '0410 418 555', 'text', {
               inputMode: 'tel',
               autoComplete: 'tel'
             })}
+            {this.renderField(
+              'LinkedIn profile (optional)',
+              'linkedIn',
+              'https://www.linkedin.com/in/your-profile',
+              'url',
+              { autoComplete: 'url' }
+            )}
             {this.renderField(
               'Booking link',
               'bookingLink',
@@ -99,7 +108,8 @@ export default class FormComponent extends React.Component {
             name={name}
             job={job}
             email={email}
-            phone={phone}
+            mobile={mobile}
+            linkedIn={linkedIn}
             bookingLink={bookingLink}
             flexibleHours={flexibleHours}
             tooltip={tooltip}

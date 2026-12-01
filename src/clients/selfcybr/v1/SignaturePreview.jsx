@@ -24,7 +24,8 @@ export default class SignaturePreview extends Component {
       name,
       job,
       email,
-      phone,
+      mobile,
+      linkedIn,
       bookingLink,
       flexibleHours,
       tooltip,
@@ -40,7 +41,8 @@ export default class SignaturePreview extends Component {
           name={name}
           job={job}
           email={email}
-          phone={phone}
+          mobile={mobile}
+          linkedIn={linkedIn}
           bookingLink={bookingLink}
           flexibleHours={flexibleHours}
         />

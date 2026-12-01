@@ -1,19 +1,34 @@
 import React from 'react';
 import COMPANY, { FONT, INK, SIGNATURE_STYLES } from './constants/companyData';
-import { normalizeBookingUrl, toTelHref } from './utils/signatureUtils';
+import {
+  linkedInDisplayText,
+  normalizeBookingUrl,
+  normalizeLinkedInUrl,
+  toTelHref
+} from './utils/signatureUtils';
 
 const TABLE_RESET = { borderCollapse: 'collapse', borderSpacing: 0 };
 const WHITE = '#ffffff';
 
-const SignatureTable = ({ name, job, email, phone, bookingLink, flexibleHours }) => {
+const SignatureTable = ({
+  name,
+  job,
+  email,
+  mobile,
+  linkedIn,
+  bookingLink,
+  flexibleHours
+}) => {
   const { logo } = COMPANY;
   const nameDisplay = (name || '').trim() || 'Your Name';
   const jobDisplay = (job || '').trim() || 'Job Title';
   const emailDisplay = (email || '').trim();
-  const phoneDisplay = (phone || '').trim();
+  const mobileDisplay = (mobile || '').trim();
   const noteDisplay = (flexibleHours || '').trim() || COMPANY.flexibleHours;
   const bookingUrl = normalizeBookingUrl(bookingLink);
-  const phoneHref = toTelHref(phoneDisplay);
+  const linkedInUrl = normalizeLinkedInUrl(linkedIn);
+  const linkedInText = linkedInDisplayText(linkedIn);
+  const mobileHref = toTelHref(mobileDisplay);
 
   return (
     <table
@@ -84,22 +99,27 @@ const SignatureTable = ({ name, job, email, phone, bookingLink, flexibleHours })
             </td>
           </tr>
         ) : null}
-        {phoneDisplay ? (
+        {mobileDisplay ? (
           <tr>
             <td style={{ ...SIGNATURE_STYLES.contact, padding: '0' }}>
-              <b style={SIGNATURE_STYLES.label}>P:</b>{' '}
-              {phoneHref ? (
-                <a href={phoneHref} style={SIGNATURE_STYLES.link}>
-                  {phoneDisplay}
+              <b style={SIGNATURE_STYLES.label}>M:</b>{' '}
+              {mobileHref ? (
+                <a href={mobileHref} style={SIGNATURE_STYLES.link}>
+                  {mobileDisplay}
                 </a>
               ) : (
-                <span style={SIGNATURE_STYLES.link}>{phoneDisplay}</span>
+                <span style={SIGNATURE_STYLES.link}>{mobileDisplay}</span>
               )}
             </td>
           </tr>
         ) : null}
         <tr>
-          <td style={{ ...SIGNATURE_STYLES.contact, padding: '0 0 10px 0' }}>
+          <td
+            style={{
+              ...SIGNATURE_STYLES.contact,
+              padding: linkedInUrl ? '0' : '0 0 10px 0'
+            }}
+          >
             <b style={SIGNATURE_STYLES.label}>W:</b>{' '}
             <a
               href={COMPANY.websiteUrl}
@@ -111,6 +131,21 @@ const SignatureTable = ({ name, job, email, phone, bookingLink, flexibleHours })
             </a>
           </td>
         </tr>
+        {linkedInUrl ? (
+          <tr>
+            <td style={{ ...SIGNATURE_STYLES.contact, padding: '0 0 10px 0' }}>
+              <b style={SIGNATURE_STYLES.label}>LI:</b>{' '}
+              <a
+                href={linkedInUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={SIGNATURE_STYLES.link}
+              >
+                {linkedInText}
+              </a>
+            </td>
+          </tr>
+        ) : null}
         <tr>
           <td style={{ ...SIGNATURE_STYLES.company, padding: '0 0 12px 0' }}>
             {COMPANY.legalName} | ABN: {COMPANY.abn}

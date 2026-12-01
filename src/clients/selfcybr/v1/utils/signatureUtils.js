@@ -34,6 +34,24 @@ export const normalizeBookingUrl = (value) => {
   return `https://${trimmed}`;
 };
 
+/** Accept full URLs or bare linkedin.com/in/... paths */
+export const normalizeLinkedInUrl = (value) => {
+  const trimmed = (value || '').trim();
+  if (!trimmed) return '';
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (/^linkedin\.com\//i.test(trimmed)) return `https://www.${trimmed}`;
+  if (/^\/in\//i.test(trimmed)) return `https://www.linkedin.com${trimmed}`;
+  if (/^in\//i.test(trimmed)) return `https://www.linkedin.com/${trimmed}`;
+  return `https://${trimmed}`;
+};
+
+/** Compact display text for LinkedIn links in the signature */
+export const linkedInDisplayText = (value) => {
+  const url = normalizeLinkedInUrl(value);
+  if (!url) return '';
+  return url.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
+};
+
 export const copySignatureToClipboard = () => {
   const signature = getSignatureTable();
   if (!signature) return false;
