@@ -161,6 +161,14 @@ export const CLIENTS = [
     version: 'v1',
     versionRoute: '/selfcybr/v1',
     logo: 'logo.png'
+  },
+  {
+    slug: 'goon-tycoons',
+    name: 'Goon Tycoons',
+    route: '/goontycoons',
+    version: 'v1',
+    versionRoute: '/goontycoons/v1',
+    logo: 'logo.jpg'
   }
 ].map((client) => ({
   ...client,
