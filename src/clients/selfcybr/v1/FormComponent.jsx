@@ -63,7 +63,7 @@ export default class FormComponent extends React.Component {
           <p>Welcome to your custom signature generator, designed and hosted by OKMG.</p>
           <p>
             Enter your name, mobile, LinkedIn, and booking link. You can also edit the
-            flexible-hours note — company details are added automatically.
+            flexible-hours note — phone, website, and company details are added automatically.
           </p>
           <p>For any support enquiries, please contact web@okmg.com — thank you!</p>
         </div>

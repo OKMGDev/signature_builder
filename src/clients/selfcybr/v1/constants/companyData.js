@@ -11,6 +11,7 @@ export const COMPANY = {
   name: 'SelfCybr',
   legalName: 'SELFCYBR PTY LTD',
   abn: '37 684 885 836',
+  phone: '08 6206 0800',
   website: 'selfcybr.com',
   websiteUrl: WEBSITE_URL,
   logo: {
@@ -60,6 +61,13 @@ export const SIGNATURE_STYLES = {
     lineHeight: '20px',
     color: INK,
     textDecoration: 'none'
+  },
+  divider: {
+    fontFamily: FONT,
+    fontSize: '13px',
+    lineHeight: '20px',
+    color: INK,
+    padding: '0 6px'
   },
   company: {
     fontFamily: FONT,

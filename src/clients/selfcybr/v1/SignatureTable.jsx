@@ -10,6 +10,8 @@ import {
 const TABLE_RESET = { borderCollapse: 'collapse', borderSpacing: 0 };
 const WHITE = '#ffffff';
 
+const Divider = () => <span style={SIGNATURE_STYLES.divider}>|</span>;
+
 const SignatureTable = ({
   name,
   job,
@@ -24,11 +26,14 @@ const SignatureTable = ({
   const jobDisplay = (job || '').trim() || 'Job Title';
   const emailDisplay = (email || '').trim();
   const mobileDisplay = (mobile || '').trim();
+  const phoneDisplay = COMPANY.phone;
   const noteDisplay = (flexibleHours || '').trim() || COMPANY.flexibleHours;
   const bookingUrl = normalizeBookingUrl(bookingLink);
   const linkedInUrl = normalizeLinkedInUrl(linkedIn);
   const linkedInText = linkedInDisplayText(linkedIn);
+  const phoneHref = toTelHref(phoneDisplay);
   const mobileHref = toTelHref(mobileDisplay);
+  const hasEmailOrLinkedIn = Boolean(emailDisplay || linkedInUrl);
 
   return (
     <table
@@ -89,37 +94,35 @@ const SignatureTable = ({
             </a>
           </td>
         </tr>
-        {emailDisplay ? (
-          <tr>
-            <td style={{ ...SIGNATURE_STYLES.contact, padding: '0' }}>
-              <b style={SIGNATURE_STYLES.label}>E:</b>{' '}
-              <a href={`mailto:${emailDisplay}`} style={SIGNATURE_STYLES.link}>
-                {emailDisplay}
-              </a>
-            </td>
-          </tr>
-        ) : null}
-        {mobileDisplay ? (
-          <tr>
-            <td style={{ ...SIGNATURE_STYLES.contact, padding: '0' }}>
-              <b style={SIGNATURE_STYLES.label}>M:</b>{' '}
-              {mobileHref ? (
-                <a href={mobileHref} style={SIGNATURE_STYLES.link}>
-                  {mobileDisplay}
-                </a>
-              ) : (
-                <span style={SIGNATURE_STYLES.link}>{mobileDisplay}</span>
-              )}
-            </td>
-          </tr>
-        ) : null}
         <tr>
           <td
             style={{
               ...SIGNATURE_STYLES.contact,
-              padding: linkedInUrl ? '0' : '0 0 10px 0'
+              padding: hasEmailOrLinkedIn ? '0' : '0 0 10px 0'
             }}
           >
+            <b style={SIGNATURE_STYLES.label}>P:</b>{' '}
+            {phoneHref ? (
+              <a href={phoneHref} style={SIGNATURE_STYLES.link}>
+                {phoneDisplay}
+              </a>
+            ) : (
+              <span style={SIGNATURE_STYLES.link}>{phoneDisplay}</span>
+            )}
+            {mobileDisplay ? (
+              <>
+                <Divider />
+                <b style={SIGNATURE_STYLES.label}>M:</b>{' '}
+                {mobileHref ? (
+                  <a href={mobileHref} style={SIGNATURE_STYLES.link}>
+                    {mobileDisplay}
+                  </a>
+                ) : (
+                  <span style={SIGNATURE_STYLES.link}>{mobileDisplay}</span>
+                )}
+              </>
+            ) : null}
+            <Divider />
             <b style={SIGNATURE_STYLES.label}>W:</b>{' '}
             <a
               href={COMPANY.websiteUrl}
@@ -131,18 +134,31 @@ const SignatureTable = ({
             </a>
           </td>
         </tr>
-        {linkedInUrl ? (
+        {hasEmailOrLinkedIn ? (
           <tr>
             <td style={{ ...SIGNATURE_STYLES.contact, padding: '0 0 10px 0' }}>
-              <b style={SIGNATURE_STYLES.label}>LI:</b>{' '}
-              <a
-                href={linkedInUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={SIGNATURE_STYLES.link}
-              >
-                {linkedInText}
-              </a>
+              {emailDisplay ? (
+                <>
+                  <b style={SIGNATURE_STYLES.label}>E:</b>{' '}
+                  <a href={`mailto:${emailDisplay}`} style={SIGNATURE_STYLES.link}>
+                    {emailDisplay}
+                  </a>
+                </>
+              ) : null}
+              {emailDisplay && linkedInUrl ? <Divider /> : null}
+              {linkedInUrl ? (
+                <>
+                  <b style={SIGNATURE_STYLES.label}>L:</b>{' '}
+                  <a
+                    href={linkedInUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={SIGNATURE_STYLES.link}
+                  >
+                    {linkedInText}
+                  </a>
+                </>
+              ) : null}
             </td>
           </tr>
         ) : null}
