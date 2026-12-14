@@ -1,6 +1,6 @@
 import React from 'react';
 
-const OKMG_CONTACT_URL = 'https://www.okmg.com/contact';
+const OKMG_CONTACT_URL = 'https://www.okmg.com.au/contact';
 
 const SignatureHelpButton = () => (
   <a

@@ -32,10 +32,10 @@ function App() {
           </Suspense>
         </main>
         <footer className="app-footer">
-          <a href="https://www.okmg.com/contact" target="_blank" rel="noopener noreferrer">Need help?</a>
+          <a href="https://www.okmg.com.au/contact" target="_blank" rel="noopener noreferrer">Need help?</a>
           <span className="app-footer-sep" aria-hidden="true">·</span>
           Developed by{' '}
-          <a href="https://www.okmg.com/" target="_blank" rel="noopener noreferrer">OKMG</a>
+          <a href="https://www.okmg.com.au/" target="_blank" rel="noopener noreferrer">OKMG</a>
         </footer>
       </div>
     </BrowserRouter>

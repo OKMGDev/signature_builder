@@ -90,7 +90,7 @@ export default class FormComponent extends React.Component {
           </p>
           <p>Complete the fields below to prepare your email signature. The Pure Leasing logo will be automatically included in your signature.
           </p>
-          <p>For any support enquiries, please contact web@okmg.com - Thank you!
+          <p>For any support enquiries, please contact web@okmg.com.au - Thank you!
           </p>
         </div>
 

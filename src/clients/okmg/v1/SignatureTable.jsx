@@ -108,7 +108,7 @@ const SignatureTable = ({ name, job, mobile, email, meetingSchedule }) => {
                       href="https://www.linkedin.com/company/okmg/"
                       target="_blank" rel="noopener noreferrer"
                       style={{ color: '#000', textDecoration: 'underline' }}>LinkedIn</a> - <a
-                        href="https://www.okmg.com/work"
+                        href="https://www.okmg.com.au/work"
                         target="_blank"
                         rel="noopener noreferrer"
                         style={{ color: '#000', textDecoration: 'underline' }}>Our Work</a>

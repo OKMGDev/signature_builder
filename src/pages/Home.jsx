@@ -24,7 +24,7 @@ const Home = () => {
         <p>Select a client to open their email signature generator.</p>
         <p className="home-help">
           <a
-            href="https://www.okmg.com/contact"
+            href="https://www.okmg.com.au/contact"
             target="_blank"
             rel="noopener noreferrer"
           >

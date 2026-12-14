@@ -65,7 +65,7 @@ export default class FormComponent extends React.Component {
             Enter your name, mobile, LinkedIn, and booking link. You can also edit the
             flexible-hours note — phone, website, and company details are added automatically.
           </p>
-          <p>For any support enquiries, please contact web@okmg.com — thank you!</p>
+          <p>For any support enquiries, please contact web@okmg.com.au — thank you!</p>
         </div>
 
         <div className="signature-section-wrapper">

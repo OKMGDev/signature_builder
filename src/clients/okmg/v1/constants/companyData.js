@@ -11,8 +11,8 @@ export const COMPANY_LOGOS = {
 
 export const COMPANY_WEBSITES = {
   'OKMG': {
-    url: 'https://okmg.com',
-    label: 'www.okmg.com'
+    url: 'https://okmg.com.au',
+    label: 'www.okmg.com.au'
   }
 };
 
