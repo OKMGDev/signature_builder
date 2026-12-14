@@ -54,7 +54,7 @@ export default class FormComponent extends React.Component {
             Enter your name, title, phone numbers, and email. Company addresses and the
             confidentiality note are added automatically.
           </p>
-          <p>For any support enquiries, please contact web@okmg.com.au — thank you!</p>
+          <p>For any support enquiries, please contact web@okmg.com — thank you!</p>
         </div>
 
         <div className="signature-section-wrapper">

@@ -65,7 +65,7 @@ export default class FormComponent extends React.Component {
             Complete the fields below to prepare your email signature. The HiVo logo will be
             automatically included in your signature.
           </p>
-          <p>For any support enquiries, please contact web@okmg.com.au - Thank you!</p>
+          <p>For any support enquiries, please contact web@okmg.com - Thank you!</p>
         </div>
 
         <div className="signature-section-wrapper">

@@ -100,7 +100,7 @@ export default class FormComponent extends React.Component {
           </p>
           <p>Complete the fields below to prepare your email signature. For the relevant logos to appear, you can select one or both of the businesses. Please note that if you require both logos for a combined signature, it is preferred that North Vic Electricity is ticked first so that the arrangement has the correct business hierarchy.
           </p>
-          <p>For any support enquiries, please contact web@okmg.com.au - Thank you!
+          <p>For any support enquiries, please contact web@okmg.com - Thank you!
           </p>
         </div>
 
